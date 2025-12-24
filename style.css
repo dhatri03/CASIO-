@@ -1,0 +1,415 @@
+:root {
+    --bg-pink: #ffcce0;
+    --bg-sky: #cceeff;
+    --calc-body-shine: rgba(255, 255, 255, 0.4);
+    --calc-body-shadow: rgba(0, 0, 0, 0.2);
+    --screen-bg: #c0d8c0;
+    /* Classic LCD greenish hue */
+    --screen-text: #000000;
+    --btn-black: #333333;
+    --btn-silver: #a0a0a0;
+    --btn-orange: #ff9900;
+    --btn-text-white: #ffffff;
+    --btn-text-black: #000000;
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+body {
+    background: linear-gradient(135deg, #ff99cc, #66ccff);
+    /* Pink to Sky Blue */
+    font-family: 'Roboto Mono', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.calculator-container {
+    position: relative;
+    width: 380px;
+    height: 750px;
+}
+
+.calculator-body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--bg-pink) 0%, var(--bg-sky) 100%);
+    border-radius: 30px;
+    box-shadow:
+        10px 10px 30px rgba(0, 0, 0, 0.3),
+        -5px -5px 15px rgba(255, 255, 255, 0.5),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.3);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    /* Ensure content stays inside rounded corners */
+}
+
+/* Branding */
+.brand-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 10px;
+    margin-bottom: 5px;
+}
+
+.casio-logo {
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #444;
+}
+
+.model-name {
+    font-family: sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #444;
+    font-style: italic;
+}
+
+.s-vpam {
+    font-size: 0.6rem;
+    color: teal;
+    display: block;
+    position: absolute;
+    top: 45px;
+    left: 30px;
+}
+
+.solar-panel {
+    width: 80px;
+    height: 25px;
+    background: #3a2e2e;
+    border-radius: 4px;
+    border: 1px solid #666;
+}
+
+/* LCD Display */
+.display-screen {
+    background-color: var(--screen-bg);
+    border: 3px solid #666;
+    border-radius: 8px;
+    height: 100px;
+    padding: 8px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: 'Orbitron', monospace;
+    /* More LCD-like */
+    color: var(--screen-text);
+    position: relative;
+}
+
+.indicators {
+    font-size: 10px;
+    display: flex;
+    gap: 5px;
+    height: 15px;
+}
+
+.ind {
+    opacity: 0.2;
+}
+
+.ind.active {
+    opacity: 1;
+    font-weight: bold;
+}
+
+.display-main {
+    font-size: 1.2rem;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    height: 40px;
+    border-bottom: 1px dotted rgba(0, 0, 0, 0.1);
+}
+
+.display-result {
+    font-size: 2rem;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: hidden;
+}
+
+/* Control Pad (Replay + Upper Funcs) */
+.control-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.replay-btn {
+    width: 80px;
+    height: 60px;
+    border-radius: 50%;
+    /* Oval shape */
+    background: #dcdcdc;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    position: relative;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.replay-up,
+.replay-down,
+.replay-left,
+.replay-right {
+    background: transparent;
+    border: none;
+    font-size: 0.8rem;
+    cursor: pointer;
+    position: absolute;
+    color: #444;
+}
+
+.replay-up {
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.replay-down {
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.replay-left {
+    top: 50%;
+    left: 2px;
+    transform: translateY(-50%);
+}
+
+.replay-right {
+    top: 50%;
+    right: 2px;
+    transform: translateY(-50%);
+}
+
+.function-keys-row-1 {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-small {
+    width: 45px;
+    height: 25px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: bold;
+    border: 1px solid #888;
+    cursor: pointer;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-small.silver {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* Main Keypad */
+.main-keypad {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.scientific-section {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.number-section {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+button {
+    font-family: 'Roboto Mono', monospace;
+    transition: transform 0.1s;
+    user-select: none;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.btn-black {
+    background: #2a2a2a;
+    color: white;
+    border-radius: 6px;
+    height: 35px;
+    font-size: 0.7rem;
+    border: none;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.btn-num {
+    background: #f0f0f0;
+    color: black;
+    border-radius: 8px;
+    height: 45px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-op {
+    background: #f0f0f0;
+    color: black;
+    border-radius: 8px;
+    height: 45px;
+    font-size: 1.2rem;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-op.orange {
+    background: var(--btn-orange);
+    color: white;
+    border-color: #d68100;
+}
+
+/* Mode Menu */
+.mode-menu {
+    position: absolute;
+    top: 150px;
+    left: 40px;
+    width: 300px;
+    height: 400px;
+    background: #333;
+    color: white;
+    z-index: 10;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.mode-menu.hidden {
+    display: none;
+}
+
+.mode-header {
+    text-align: center;
+    border-bottom: 1px solid white;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mode-grid button {
+    background: black;
+    color: white;
+    border: 1px solid white;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mode-grid button:hover {
+    background: #555;
+}
+
+/* Matrix Wizard Styles */
+.matrix-wizard {
+    position: absolute;
+    top: 150px;
+    left: 40px;
+    width: 300px;
+    height: 400px;
+    background: #222;
+    color: white;
+    z-index: 20;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+.matrix-wizard.hidden {
+    display: none;
+}
+
+.wizard-header {
+    text-align: center;
+    border-bottom: 1px solid #777;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.wizard-step {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wizard-step.hidden {
+    display: none;
+}
+
+.wizard-step button {
+    background: #444;
+    color: white;
+    border: 1px solid #666;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.wizard-step button:hover {
+    background: #666;
+}
+
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.matrix-input-grid {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+    max-height: 250px;
+}
+
+.matrix-input-grid input {
+    width: 100%;
+    background: #ddd;
+    border: none;
+    padding: 5px;
+    text-align: right;
+    font-family: inherit;
+    box-sizing: border-box;
+}
